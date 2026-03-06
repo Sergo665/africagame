@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Sunset Run — Беги по саванне!</title>
+    <meta name="description" content="Беги по африканской саванне, собирай звёзды и получи скидку на видео-поздравление!">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- ===== SCREEN 1: LANDING ===== -->
+    <section id="screen-landing" class="screen active">
+        <div class="screen-content">
+            <div class="logo-area">
+                <div class="sun-icon">
+                    <span class="sun-ray"></span>
+                    <span class="sun-ray"></span>
+                    <span class="sun-ray"></span>
+                    <span class="sun-ray"></span>
+                    <span class="sun-ray"></span>
+                    <span class="sun-ray"></span>
+                </div>
+                <h1>SUNSET RUN</h1>
+                <p class="tagline">Видео-поздравления из Африки</p>
+            </div>
+            <div class="landing-main">
+                <h2>Беги по саванне<br>и получи скидку!</h2>
+                <p class="landing-desc">Собирай звёзды, перепрыгивай препятствия и выиграй скидку до 50% на видео-поздравление!</p>
+                <div class="prize-preview">
+                    <div class="prize-item"><span class="prize-dot dot-bronze"></span><span>Скидка 10%</span></div>
+                    <div class="prize-item"><span class="prize-dot dot-silver"></span><span>Скидка 20%</span></div>
+                    <div class="prize-item"><span class="prize-dot dot-gold"></span><span>Скидка 30%</span></div>
+                    <div class="prize-item"><span class="prize-dot dot-platinum"></span><span>Скидка 40%</span></div>
+                    <div class="prize-item"><span class="prize-dot dot-diamond"></span><span>Скидка 50%</span></div>
+                </div>
+            </div>
+            <button class="btn btn-primary" id="btn-start">Играть</button>
+        </div>
+    </section>
+
+    <!-- ===== SCREEN 2: RULES ===== -->
+    <section id="screen-rules" class="screen">
+        <div class="screen-content">
+            <h2>Как играть?</h2>
+            <div class="rules-list">
+                <div class="rule-item">
+                    <div class="rule-number">1</div>
+                    <p>Персонаж бежит сам — <strong>нажмите на экран</strong> чтобы прыгнуть</p>
+                </div>
+                <div class="rule-item">
+                    <div class="rule-number">2</div>
+                    <p>Собирайте <strong>звёзды</strong> (+1), <strong>луны</strong> (+3) и <strong>солнца</strong> (+5)!</p>
+                </div>
+                <div class="rule-item">
+                    <div class="rule-number">3</div>
+                    <p>Перепрыгивайте <strong>камни</strong> и <strong>брёвна</strong> — столкновение отнимает очки</p>
+                </div>
+                <div class="rule-item rule-danger">
+                    <div class="rule-number rule-number-danger">!</div>
+                    <p><strong>Двойной тап = высокий прыжок</strong> — для высоких препятствий</p>
+                </div>
+                <div class="rule-item">
+                    <div class="rule-number">4</div>
+                    <p>У вас <strong>30 секунд</strong> и <strong>3 попытки</strong> — засчитывается лучший</p>
+                </div>
+            </div>
+
+            <h3>Шкала скидок</h3>
+            <div class="prize-scale">
+                <div class="scale-item scale-bronze">
+                    <div class="scale-bar"><div class="scale-fill" style="width:20%"></div></div>
+                    <div class="scale-info"><span class="scale-range">0-9 очков</span><span class="scale-prize">Скидка 10%</span></div>
+                </div>
+                <div class="scale-item scale-silver">
+                    <div class="scale-bar"><div class="scale-fill" style="width:40%"></div></div>
+                    <div class="scale-info"><span class="scale-range">10-19 очков</span><span class="scale-prize">Скидка 20%</span></div>
+                </div>
+                <div class="scale-item scale-gold">
+                    <div class="scale-bar"><div class="scale-fill" style="width:60%"></div></div>
+                    <div class="scale-info"><span class="scale-range">20-29 очков</span><span class="scale-prize">Скидка 30%</span></div>
+                </div>
+                <div class="scale-item scale-platinum">
+                    <div class="scale-bar"><div class="scale-fill" style="width:80%"></div></div>
+                    <div class="scale-info"><span class="scale-range">30-39 очков</span><span class="scale-prize">Скидка 40%</span></div>
+                </div>
+                <div class="scale-item scale-diamond">
+                    <div class="scale-bar"><div class="scale-fill" style="width:100%"></div></div>
+                    <div class="scale-info"><span class="scale-range">40+ очков</span><span class="scale-prize">Скидка 50%</span></div>
+                </div>
+            </div>
+
+            <div class="attempts-info">
+                <span>Попытки: </span>
+                <span id="attempts-display" class="attempts-dots"></span>
+            </div>
+
+            <button class="btn btn-primary btn-play" id="btn-play">Начать забег!</button>
+            <button class="btn-back" id="btn-back-rules">&larr; Назад</button>
+        </div>
+    </section>
+
+    <!-- ===== SCREEN 3: GAME ===== -->
+    <section id="screen-game" class="screen">
+        <div class="game-hud">
+            <div class="hud-item">
+                <span class="hud-label">Очки</span>
+                <span class="hud-value" id="hud-score">0</span>
+            </div>
+            <div class="hud-item hud-timer-wrap">
+                <span class="hud-label">Время</span>
+                <span class="hud-value" id="hud-timer">30</span>
+            </div>
+            <div class="hud-item">
+                <span class="hud-label">Лучший</span>
+                <span class="hud-value" id="hud-best">0</span>
+            </div>
+        </div>
+
+        <div class="game-progress">
+            <div class="progress-mark" data-threshold="40" id="mark-diamond">
+                <span class="mark-line"></span><span class="mark-label">50%</span>
+            </div>
+            <div class="progress-mark" data-threshold="30" id="mark-platinum">
+                <span class="mark-line"></span><span class="mark-label">40%</span>
+            </div>
+            <div class="progress-mark" data-threshold="20" id="mark-gold">
+                <span class="mark-line"></span><span class="mark-label">30%</span>
+            </div>
+            <div class="progress-mark" data-threshold="10" id="mark-silver">
+                <span class="mark-line"></span><span class="mark-label">20%</span>
+            </div>
+            <div class="progress-bar-vertical">
+                <div class="progress-fill-vertical" id="progress-fill"></div>
+            </div>
+        </div>
+
+        <canvas id="game-canvas"></canvas>
+    </section>
+
+    <!-- ===== SCREEN 4: RESULT ===== -->
+    <section id="screen-result" class="screen">
+        <div class="screen-content">
+            <div class="result-scene" id="result-scene"></div>
+
+            <div id="result-content">
+                <h2 id="result-title">Отличный забег!</h2>
+                <p class="result-score">Вы набрали <strong><span id="result-score-value">0</span></strong> очков</p>
+                <p class="result-distance" id="result-distance-info"></p>
+
+                <div class="result-prize-card" id="result-prize-card">
+                    <p class="result-prize-label">Ваша скидка:</p>
+                    <h3 id="result-prize-name">Скидка 10%</h3>
+                    <div class="promo-code-area">
+                        <span class="promo-label">Промокод:</span>
+                        <span class="promo-code" id="result-promo">AFRICA10</span>
+                        <button class="btn-copy" id="btn-copy-promo" title="Скопировать">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="result-attempts" id="result-attempts">
+                    <p>Попыток осталось: <strong id="result-attempts-left">2</strong></p>
+                    <button class="btn btn-secondary" id="btn-retry">Попробовать ещё раз</button>
+                </div>
+
+                <a href="https://vk.me/afrikanasvazy" target="_blank" class="btn btn-primary btn-shop" id="btn-shop">
+                    Забрать скидку
+                </a>
+                <p class="result-hint">Назовите промокод в сообщении</p>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/prizes.js"></script>
+    <script src="js/sounds.js"></script>
+    <script src="js/sheets.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
